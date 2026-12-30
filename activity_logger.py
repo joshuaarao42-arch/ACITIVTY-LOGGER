@@ -137,6 +137,8 @@ def parse_duration(text):
     else:
         m = re.fullmatch(r"(\d+):(\d{1,2})", t)
         if m:
+            if int(m.group(2)) > 59:
+                raise ValueError("Minutes after ':' must be 00 to 59, e.g. 1:30.")
             minutes = int(m.group(1)) * 60 + int(m.group(2))
         else:
             m = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m(?:in)?)?", t)
