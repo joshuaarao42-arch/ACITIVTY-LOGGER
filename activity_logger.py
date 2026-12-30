@@ -176,7 +176,7 @@ def plural(n, word):
 
 
 def clip(text, width):
-    return text if len(text) <= width else text[: width - 1] + "..."
+    return text if len(text) <= width else text[: width - 3] + "..."
 
 
 # Helpers: summaries, streaks, buckets
